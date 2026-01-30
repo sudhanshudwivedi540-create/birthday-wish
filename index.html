@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Barsha!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fff5f7;
+            --text-color: #4a4a4a;
+            --accent-color: #ff8fa3;
+            --secondary-color: #ffb3c1;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+        }
+
+        .slide {
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.8s ease-in-out;
+            background: white;
+            padding: 40px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 143, 163, 0.2);
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--accent-color);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        p {
+            line-height: 1.6;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #ff758f;
+            transform: scale(1.05);
+        }
+
+        .playlist-item {
+            background: #fff0f3;
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .playlist-item b {
+            color: var(--accent-color);
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 10px;
+            height: 35px;
+        }
+
+        .heart {
+            color: var(--accent-color);
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="slide active" id="slide1">
+            <div class="heart">✨💖✨</div>
+            <h1>Happy Birthday Barsha! 🎂</h1>
+            <p>A little reminder of what this day feels like with you.<br>Tap below when you're ready ✨</p>
+            <button class="btn" onclick="nextSlide(2)">Open This 💖 ➔</button>
+        </div>
+
+        <div class="slide" id="slide2">
+            <h3>Hey Barsha 💝</h3>
+            <p>I wanted to do something special today, simply because you matter to me. Birthdays aren't just about celebrations—they are about choosing to appreciate someone special in the quiet moments.</p>
+            <p>I admire the way you care, understand, and bring calm positivity into my world. Being around you feels safe, natural, and real.</p>
+            <p>I appreciate your honesty, your kindness, and the way you show up as yourself. I’m so glad to see where this connection grows.</p>
+            <p>No pressure, no expectations—just something sincere, from the heart.</p>
+            <p>Always 🤍</p>
+            <button class="btn" onclick="nextSlide(3)">Keep Going ✨ ➔</button>
+        </div>
+
+        <div class="slide" id="slide3">
+            <h2>A Birthday Playlist 🎵</h2>
+            
+            <div class="playlist-item">
+                <b>Song 1</b>
+                <audio controls>
+                    <source src="https://open.spotify.com/track/68AyTcvyK46hpzwohHUkJI?si=naEJXkLYRUCoeEgpVWx3Tg" type="audio/mpeg">
+                </audio>
+            </div>
+
+            <div class="playlist-item">
+                <b>Song 2</b>
+                <audio controls>
+                    <source src="https://open.spotify.com/track/733B0eINqwUqzV49kNRPPA?si=UUAER5xEQdGEbmm3LioTCg" type="audio/mpeg">
+                </audio>
+            </div>
+
+            <div class="playlist-item">
+                <b>Song 3</b>
+                <audio controls>
+                    <source src="https://open.spotify.com/track/6meWLlDbWZQ1cOglIPt6W7?si=Xh4v7JeFTOKY0cDrTeCKMA" type="audio/mpeg">
+                </audio>
+            </div>
+
+            <button class="btn" onclick="nextSlide(4)">One Last Thing ✨ ➔</button>
+        </div>
+
+        <div class="slide" id="slide4">
+            <h2>Final Birthday Thought</h2>
+            <p>Hey, this wasn't about perfection, just honesty.</p>
+            <p>I wanted you to feel appreciated today.</p>
+            <p><b>Whatever comes next, I'm glad this moment exists.</b></p>
+            <div class="heart">🎈✨</div>
+        </div>
+
+    </div>
+
+    <script>
+        function nextSlide(slideNumber) {
+            // Hide all slides
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach(slide => slide.classList.remove('active'));
+
+            // Show the target slide
+            const target = document.getElementById('slide' + slideNumber);
+            if (target) {
+                target.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
